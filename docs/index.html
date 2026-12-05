@@ -119,13 +119,13 @@ footer p{max-width:720px;margin:8px auto 0}
       <li><span lang="en">Multiroom &amp; Home Theater</span><span lang="de">Multiroom &amp; Heimkino</span></li>
     </ul>
     <div class="actions">
-      <a class="btn primary" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/releases/download/v1.0.0/SonosWindowsBridge-v1.0.0-Setup.exe">
+      <a class="btn primary" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/releases/latest" data-download="setup">
         <span lang="en">Download installer</span><span lang="de">Installer herunterladen</span>
-        <small>v1.0.0 · Setup.exe · 64 MB</small>
+        <small><span data-release="version">v1.0.0</span> · Setup.exe · <span lang="en" data-release="setup-size">64.4 MB</span><span lang="de" data-release="setup-size">64,4 MB</span></small>
       </a>
-      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/releases/download/v1.0.0/SonosWindowsBridge-v1.0.0-win-x64-portable.zip">
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/releases/latest" data-download="zip">
         <span lang="en">Portable version</span><span lang="de">Portable Version</span>
-        <small>v1.0.0 · portable.zip · 95 MB</small>
+        <small><span data-release="version">v1.0.0</span> · portable.zip · <span lang="en" data-release="zip-size">94.9 MB</span><span lang="de" data-release="zip-size">94,9 MB</span></small>
       </a>
       <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge">
         GitHub
@@ -135,8 +135,8 @@ footer p{max-width:720px;margin:8px auto 0}
     <p class="meta" lang="en">Free and open source (MIT) · Windows 10 version 2004 or newer, 64-bit · .NET included</p>
     <p class="meta" lang="de">Kostenlos und Open Source (MIT) · Windows 10 Version 2004 oder neuer, 64 Bit · .NET enthalten</p>
     <div class="note">
-      <div lang="en"><strong>SmartScreen notice:</strong> v1.0.0 is not code-signed, so Windows may warn on first start. Choose “More info” &gt; “Run anyway” if you downloaded the file from this project's GitHub releases.<br><strong>Code signing policy:</strong> Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>. Signing is not active yet. <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge#code-signing-policy">Roles and details</a></div>
-      <div lang="de"><strong>SmartScreen-Hinweis:</strong> v1.0.0 ist nicht code-signiert, Windows kann daher beim ersten Start warnen. Wähle „Weitere Informationen“ &gt; „Trotzdem ausführen“, wenn du die Datei aus den GitHub-Releases dieses Projekts geladen hast.<br><strong>Code-Signing-Richtlinie:</strong> Kostenlose Code-Signierung durch <a href="https://about.signpath.io">SignPath.io</a>, Zertifikat von der <a href="https://signpath.org">SignPath Foundation</a>. Die Signierung ist noch nicht aktiv. <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge#code-signing-policy">Rollen und Details</a></div>
+      <div lang="en"><strong>SmartScreen notice:</strong> the downloads are not code-signed yet, so Windows may warn on first start. Choose “More info” &gt; “Run anyway” if you downloaded the file from this project's GitHub releases.<br><strong>Code signing policy:</strong> Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>. Signing is not active yet. <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge#code-signing-policy">Roles and details</a></div>
+      <div lang="de"><strong>SmartScreen-Hinweis:</strong> die Downloads sind noch nicht code-signiert, Windows kann daher beim ersten Start warnen. Wähle „Weitere Informationen“ &gt; „Trotzdem ausführen“, wenn du die Datei aus den GitHub-Releases dieses Projekts geladen hast.<br><strong>Code-Signing-Richtlinie:</strong> Kostenlose Code-Signierung durch <a href="https://about.signpath.io">SignPath.io</a>, Zertifikat von der <a href="https://signpath.org">SignPath Foundation</a>. Die Signierung ist noch nicht aktiv. <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge#code-signing-policy">Rollen und Details</a></div>
     </div>
   </div>
 
@@ -247,8 +247,8 @@ footer p{max-width:720px;margin:8px auto 0}
 <footer>
   <div class="wrap">
     <div>© 2026 Damon C. Wohlgemuth-Link · <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/blob/master/LICENSE"><span lang="en">MIT License</span><span lang="de">MIT-Lizenz</span></a></div>
-    <p lang="en">This page uses no cookies, tracking or external resources; only your language choice is stored in your browser. It is hosted on GitHub Pages, so GitHub processes your IP address.</p>
-    <p lang="de">Diese Seite nutzt keine Cookies, kein Tracking und keine externen Ressourcen; nur deine Sprachwahl wird in deinem Browser gespeichert. Sie wird über GitHub Pages bereitgestellt, daher verarbeitet GitHub deine IP-Adresse.</p>
+    <p lang="en">This page uses no cookies, tracking or third-party scripts; only your language choice is stored in your browser. It is hosted on GitHub Pages and asks api.github.com for the latest release, so GitHub processes your IP address.</p>
+    <p lang="de">Diese Seite nutzt keine Cookies, kein Tracking und keine Skripte von Dritten; nur deine Sprachwahl wird in deinem Browser gespeichert. Sie wird über GitHub Pages bereitgestellt und fragt bei api.github.com das neueste Release ab, daher verarbeitet GitHub deine IP-Adresse.</p>
     <p lang="en">Sonos is a registered trademark of Sonos, Inc. This independent open-source project is not affiliated with, endorsed by or sponsored by Sonos, Inc.</p>
     <p lang="de">Sonos ist eine eingetragene Marke von Sonos, Inc. Dieses unabhängige Open-Source-Projekt steht in keiner Verbindung zu Sonos, Inc. und wird von Sonos weder unterstützt noch gesponsert.</p>
   </div>
@@ -307,6 +307,27 @@ footer p{max-width:720px;margin:8px auto 0}
     box.showModal();
   }));
   box.addEventListener('click', () => box.close());
+
+  // Shows the newest release; on any failure the static values and the releases/latest links stay.
+  const showLatestRelease = async () => {
+    const repo = 'dwohlgemuth-link/SonosWindowsBridge';
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`,
+      { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return;
+    const release = await response.json();
+    const find = suffix => release.assets.find(a => a.name.endsWith(suffix)
+      && a.browser_download_url.startsWith(`https://github.com/${repo}/releases/download/`) && a.size > 0);
+    const assets = { setup: find('-Setup.exe'), zip: find('-win-x64-portable.zip') };
+    if (!/^v\d+\.\d+\.\d+$/.test(release.tag_name) || !assets.setup || !assets.zip) return;
+
+    $$('[data-release=version]').forEach(e => e.textContent = release.tag_name);
+    for (const [key, asset] of Object.entries(assets)) {
+      $$(`[data-download=${key}]`).forEach(e => e.href = asset.browser_download_url);
+      $$(`[data-release=${key}-size]`).forEach(e => e.textContent = (asset.size / 1048576)
+        .toLocaleString(e.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB');
+    }
+  };
+  showLatestRelease().catch(() => { });
 })();
 </script>
 </body>
