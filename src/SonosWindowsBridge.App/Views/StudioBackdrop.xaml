@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SonosWindowsBridge.App.Views.StudioBackdrop"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsHitTestVisible="False"
+    IsTabStop="False">
+    <Grid SizeChanged="OnSizeChanged">
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="0" Color="{ThemeResource StudioBaseStart}" />
+                    <GradientStop Offset="1" Color="{ThemeResource StudioBaseEnd}" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle>
+            <Rectangle.Fill>
+                <RadialGradientBrush x:Name="GreenGlow" Center="0.05,0" GradientOrigin="0.05,0">
+                    <GradientStop Offset="0" Color="{ThemeResource StudioGlowGreen}" />
+                    <GradientStop Offset="1" Color="{ThemeResource StudioGlowGreenEdge}" />
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle>
+            <Rectangle.Fill>
+                <RadialGradientBrush x:Name="BlueGlow" Center="1,1" GradientOrigin="1,1">
+                    <GradientStop Offset="0" Color="{ThemeResource StudioGlowBlue}" />
+                    <GradientStop Offset="1" Color="{ThemeResource StudioGlowBlueEdge}" />
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</UserControl>

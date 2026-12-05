@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RootNamespace>SonosWindowsBridge.Streaming</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Http\app.png" LogicalName="app.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SonosWindowsBridge.Core\SonosWindowsBridge.Core.csproj" />
+    <ProjectReference Include="..\SonosWindowsBridge.Audio\SonosWindowsBridge.Audio.csproj" />
+  </ItemGroup>
+</Project>

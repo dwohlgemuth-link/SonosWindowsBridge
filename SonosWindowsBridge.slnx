@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SonosWindowsBridge.App/SonosWindowsBridge.App.csproj" />
+    <Project Path="src/SonosWindowsBridge.Audio/SonosWindowsBridge.Audio.csproj" />
+    <Project Path="src/SonosWindowsBridge.Core/SonosWindowsBridge.Core.csproj" />
+    <Project Path="src/SonosWindowsBridge.Streaming/SonosWindowsBridge.Streaming.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SonosWindowsBridge.AudioCheck/SonosWindowsBridge.AudioCheck.csproj" />
+    <Project Path="tools/SonosWindowsBridge.Cli/SonosWindowsBridge.Cli.csproj" />
+  </Folder>
+</Solution>

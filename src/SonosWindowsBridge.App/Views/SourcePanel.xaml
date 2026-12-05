@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SonosWindowsBridge.App.Views.SourcePanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:SonosWindowsBridge.App.ViewModels"
+    xmlns:local="using:SonosWindowsBridge.App.Views">
+    <StackPanel Spacing="8">
+        <ComboBox x:Uid="SourceBox" HorizontalAlignment="Stretch"
+                  SelectedIndex="{x:Bind Shell.Audio.SourceIndex, Mode=TwoWay}">
+            <ComboBoxItem x:Uid="SourceSystem" />
+            <ComboBoxItem x:Uid="SourceDevice" />
+            <ComboBoxItem x:Uid="SourceApp" />
+        </ComboBox>
+        <ComboBox x:Uid="DeviceBox" HorizontalAlignment="Stretch"
+                  Visibility="{x:Bind Shell.Audio.IsDeviceSource, Mode=OneWay}"
+                  ItemsSource="{x:Bind Shell.Audio.Devices}"
+                  SelectedItem="{x:Bind Shell.Audio.SelectedDevice, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:DeviceItem">
+                    <TextBlock Text="{x:Bind Name}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <ComboBox x:Uid="AppBox" HorizontalAlignment="Stretch"
+                  Visibility="{x:Bind Shell.Audio.IsAppSource, Mode=OneWay}"
+                  ItemsSource="{x:Bind Shell.Audio.Apps}"
+                  SelectedItem="{x:Bind Shell.Audio.SelectedApp, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:AppItem">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Image Width="16" Height="16" Source="{x:Bind Icon, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ProcessName}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Grid ColumnSpacing="8" RowSpacing="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" x:Uid="LevelLeft" VerticalAlignment="Center" />
+            <local:LevelMeter Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"
+                              Level="{x:Bind Shell.Audio.MeterLeft, Mode=OneWay}"
+                              Peak="{x:Bind Shell.Audio.PeakLeft, Mode=OneWay}" />
+            <TextBlock Grid.Row="0" Grid.Column="2" Width="64" TextAlignment="Right" FontFamily="Consolas"
+                       Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Shell.Audio.DbLeft, Mode=OneWay}" />
+            <TextBlock Grid.Row="1" x:Uid="LevelRight" VerticalAlignment="Center" />
+            <local:LevelMeter Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"
+                              Level="{x:Bind Shell.Audio.MeterRight, Mode=OneWay}"
+                              Peak="{x:Bind Shell.Audio.PeakRight, Mode=OneWay}" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Width="64" TextAlignment="Right" FontFamily="Consolas"
+                       Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Shell.Audio.DbRight, Mode=OneWay}" />
+        </Grid>
+        <ToggleSwitch x:Uid="MutePcSwitch" IsOn="{x:Bind Shell.Audio.MutePc, Mode=TwoWay}" />
+    </StackPanel>
+</UserControl>

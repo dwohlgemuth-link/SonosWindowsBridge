@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SonosWindowsBridge.App.Views.LevelMeter"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Height="8" CornerRadius="2" Background="{ThemeResource ControlStrongStrokeColorDisabledBrush}">
+        <!-- Canvas: der Inhalt beeinflusst das Layout nicht, der Ausschlag beginnt immer links bei 0. -->
+        <Canvas x:Name="Track" SizeChanged="OnSizeChanged">
+            <Rectangle x:Name="Bar">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="#2EA043" />
+                        <GradientStop Offset="0.7" Color="#3FB950" />
+                        <GradientStop Offset="0.85" Color="#E3B341" />
+                        <GradientStop Offset="1" Color="#F85149" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+                <Rectangle.Clip>
+                    <RectangleGeometry x:Name="BarClip" />
+                </Rectangle.Clip>
+            </Rectangle>
+            <Rectangle x:Name="Hold" Width="2" Fill="{ThemeResource TextFillColorPrimaryBrush}" />
+        </Canvas>
+    </Border>
+</UserControl>

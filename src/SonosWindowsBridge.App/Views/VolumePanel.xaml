@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SonosWindowsBridge.App.Views.VolumePanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:SonosWindowsBridge.App.ViewModels">
+    <StackPanel>
+        <TextBlock x:Uid="GroupVolumeLabel" Style="{StaticResource SectionStyle}" />
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="44" />
+            </Grid.ColumnDefinitions>
+            <ToggleButton x:Uid="MuteButton" VerticalAlignment="Center"
+                          IsChecked="{x:Bind Shell.Bridge.GroupVolume.Muted, Mode=TwoWay}">
+                <FontIcon Glyph="&#xE74F;" FontSize="14" />
+            </ToggleButton>
+            <Slider Grid.Column="1" x:Uid="GroupVolumeSlider" Minimum="0" Maximum="100" VerticalAlignment="Center"
+                    Value="{x:Bind Shell.Bridge.GroupVolume.Volume, Mode=TwoWay}" />
+            <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right"
+                       Text="{x:Bind Shell.Bridge.GroupVolume.PercentText, Mode=OneWay}" />
+        </Grid>
+        <Expander x:Uid="RoomVolumes" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                  Margin="-16,0,0,0" Padding="16,4,0,0" Background="Transparent" BorderBrush="Transparent"
+                  Visibility="{x:Bind Shell.Bridge.HasMultipleRooms, Mode=OneWay}">
+            <Expander.Resources>
+                <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
+                <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="Transparent" />
+            </Expander.Resources>
+            <ItemsControl ItemsSource="{x:Bind Shell.Bridge.RoomVolumes}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:VolumeViewModel">
+                        <StackPanel Margin="0,0,0,4">
+                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" />
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="44" />
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Uid="MuteButton" VerticalAlignment="Center"
+                                              IsChecked="{x:Bind Muted, Mode=TwoWay}">
+                                    <FontIcon Glyph="&#xE74F;" FontSize="14" />
+                                </ToggleButton>
+                                <Slider Grid.Column="1" Minimum="0" Maximum="100" VerticalAlignment="Center"
+                                        AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                                        Value="{x:Bind Volume, Mode=TwoWay}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{x:Bind PercentText, Mode=OneWay}" />
+                            </Grid>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Expander>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SonosWindowsBridge.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:SonosWindowsBridge.App.ViewModels">
+    <StackPanel Spacing="8">
+        <!-- Breite Fenster: die drei Schalter nebeneinander. -->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="760" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="GeneralSwitches.Orientation" Value="Horizontal" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SectionGeneral" Style="{StaticResource SectionStyle}" />
+                <StackPanel x:Name="GeneralSwitches" Spacing="24">
+                <ToggleSwitch x:Uid="AutoStartSwitch" IsOn="{x:Bind Shell.Settings.StartWithWindows, Mode=TwoWay}" />
+                <ToggleSwitch x:Uid="StartInTraySwitch" IsOn="{x:Bind Shell.Settings.StartInTray, Mode=TwoWay}" />
+                <ToggleSwitch x:Uid="ReconnectSwitch" IsOn="{x:Bind Shell.Settings.AutoReconnect, Mode=TwoWay}" />
+                </StackPanel>
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                <ComboBox x:Uid="LanguageBox" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                          SelectedIndex="{x:Bind Shell.Settings.LanguageIndex, Mode=TwoWay}">
+                    <ComboBoxItem x:Uid="LanguageAuto" />
+                    <ComboBoxItem Content="Deutsch" />
+                    <ComboBoxItem Content="English" />
+                </ComboBox>
+                <ComboBox x:Uid="PreferredRoomBox" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                          ItemsSource="{x:Bind Shell.Settings.Rooms}"
+                          SelectedItem="{x:Bind Shell.Settings.PreferredRoom, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RoomChoice">
+                            <TextBlock Text="{x:Bind Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                </Grid>
+                <TextBlock x:Uid="LanguageHint" Style="{StaticResource HintStyle}" />
+                <Button x:Uid="TutorialButton" Command="{x:Bind Shell.Settings.ShowOnboardingCommand}" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SectionUpdates" Style="{StaticResource SectionStyle}" />
+                <ToggleSwitch x:Uid="AutoUpdateSwitch" IsOn="{x:Bind Shell.Update.AutoCheck, Mode=TwoWay}" />
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Behält den Fokus, solange er während der Prüfung deaktiviert ist. -->
+                    <Button x:Uid="CheckUpdateButton" AllowFocusWhenDisabled="True" IsEnabled="{x:Bind Shell.Update.IsIdle, Mode=OneWay}"
+                            Command="{x:Bind Shell.Update.CheckCommand}" />
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap"
+                               Text="{x:Bind Shell.Update.StatusText, Mode=OneWay}" />
+                </Grid>
+                <HyperlinkButton x:Uid="ResetSkippedButton" Padding="0"
+                                 Visibility="{x:Bind Shell.Update.HasSkipped, Mode=OneWay}"
+                                 Command="{x:Bind Shell.Update.ResetSkippedCommand}" />
+                <TextBlock x:Uid="UpdateHint" Style="{StaticResource HintStyle}" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SectionNetwork" Style="{StaticResource SectionStyle}" />
+                <TextBlock TextWrapping="Wrap" Text="{x:Bind Shell.Settings.NetworkText, Mode=OneWay}" />
+                <NumberBox x:Uid="PortBox" SpinButtonPlacementMode="Hidden"
+                           Minimum="{x:Bind vm:SettingsViewModel.MinPort}" Maximum="{x:Bind vm:SettingsViewModel.MaxPort}"
+                           Value="{x:Bind Shell.Settings.Port, Mode=TwoWay}" />
+                <TextBlock TextWrapping="Wrap" Text="{x:Bind Shell.Settings.FirewallText, Mode=OneWay}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Uid="FirewallButton" Style="{StaticResource AccentButtonStyle}"
+                            IsEnabled="{x:Bind Shell.Settings.CanSetupFirewall, Mode=OneWay}"
+                            Command="{x:Bind Shell.Settings.SetupFirewallCommand}" />
+                    <Button x:Uid="RecheckButton" Command="{x:Bind Shell.Settings.RecheckFirewallCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SectionDiagnostics" Style="{StaticResource SectionStyle}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Uid="OpenLogButton" Command="{x:Bind Shell.Settings.OpenLogFolderCommand}" />
+                    <Button x:Uid="CopyDiagnosticsButton" Command="{x:Bind Shell.Settings.CopyDiagnosticsCommand}" />
+                </StackPanel>
+                <ListView x:Uid="LogList" Height="220" SelectionMode="None"
+                          ItemsSource="{x:Bind Shell.Settings.Log}" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SectionAbout" Style="{StaticResource SectionStyle}" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock VerticalAlignment="Center" Text="{x:Bind vm:SettingsViewModel.VersionText}" />
+                    <Button x:Uid="ReleaseNotesButton" Command="{x:Bind Shell.Update.ShowNotesCommand}" />
+                </StackPanel>
+                <TextBlock x:Uid="AboutPrivacy" TextWrapping="Wrap" />
+                <TextBlock x:Uid="AboutLicense" TextWrapping="Wrap" />
+                <TextBlock Text="© 2026 Damon C. Wohlgemuth-Link" />
+                <HyperlinkButton Padding="0" Content="https://github.com/dwohlgemuth-link"
+                                 NavigateUri="https://github.com/dwohlgemuth-link" />
+                <TextBlock x:Uid="AboutTrademark" Style="{StaticResource HintStyle}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

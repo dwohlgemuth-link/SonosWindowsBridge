@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Sonos Windows Bridge</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="Action_Start" xml:space="preserve"><value>Übertragung starten</value></data>
+  <data name="Action_Stop" xml:space="preserve"><value>Übertragung stoppen</value></data>
+  <data name="Connection_Active" xml:space="preserve"><value>verbunden</value></data>
+  <data name="Connection_Waiting" xml:space="preserve"><value>wartet auf Lautsprecher</value></data>
+  <data name="Badge_Tv" xml:space="preserve"><value>TV / HDMI</value></data>
+  <data name="Unit_Milliseconds" xml:space="preserve"><value>Puffer: {0} ms</value></data>
+  <data name="Buffer_Idle" xml:space="preserve"><value>Pufferfüllung: keine Übertragung</value></data>
+  <data name="Buffer_Fill" xml:space="preserve"><value>Pufferfüllung: {0} ms</value></data>
+  <data name="Error_NotAvailable" xml:space="preserve"><value>Diese Aktion ist bei der aktuellen Quelle nicht möglich.</value></data>
+  <data name="Error_PortInUse" xml:space="preserve"><value>Der Streaming-Port ist bereits belegt. Bitte in den Einstellungen einen anderen Port wählen.</value></data>
+  <data name="Error_NoTarget" xml:space="preserve"><value>Kein Sonos-Raum ausgewählt.</value></data>
+  <data name="Error_NoSource" xml:space="preserve"><value>Bitte zuerst ein Gerät oder eine App als Audioquelle wählen.</value></data>
+  <data name="Notice_LoopbackFallback" xml:space="preserve"><value>Systemweiter Mitschnitt nicht verfügbar; das Standardgerät wird aufgenommen.</value></data>
+  <data name="Notice_AudioError" xml:space="preserve"><value>Audio: {0}</value></data>
+  <data name="Notice_StopFailed" xml:space="preserve"><value>Stop am Lautsprecher fehlgeschlagen: {0}</value></data>
+  <data name="Notice_NotFetched" xml:space="preserve"><value>Der Lautsprecher hat den Stream nicht abgeholt. Firewall prüfen (eingehend TCP {0}).</value></data>
+  <data name="Notice_SourceChanged" xml:space="preserve"><value>Der Lautsprecher spielt eine andere Quelle. Übertragung beendet.</value></data>
+  <data name="Notice_TvTakeover" xml:space="preserve"><value>Der Fernseher hat den Lautsprecher übernommen. Übertragung beendet.</value></data>
+  <data name="Notice_StreamAborted" xml:space="preserve"><value>Der Stream wurde abgebrochen. Übertragung beendet.</value></data>
+  <data name="Notice_Reconnecting" xml:space="preserve"><value>Neuverbindung {0} …</value></data>
+  <data name="Notice_SpeakerError" xml:space="preserve"><value>Sonos: {0}</value></data>
+  <data name="Bond_HomeTheater" xml:space="preserve"><value>Heimkino-Setup, {0} Geräte</value></data>
+  <data name="Bond_StereoPair" xml:space="preserve"><value>Stereopaar</value></data>
+  <data name="Bond_Single" xml:space="preserve"><value>Einzellautsprecher</value></data>
+  <data name="Group_Standalone" xml:space="preserve"><value>Nicht gruppiert</value></data>
+  <data name="Group_Member" xml:space="preserve"><value>Gruppe: {0}</value></data>
+  <data name="Transport_Playing" xml:space="preserve"><value>Wiedergabe</value></data>
+  <data name="Transport_Paused" xml:space="preserve"><value>Pausiert</value></data>
+  <data name="Transport_Stopped" xml:space="preserve"><value>Angehalten</value></data>
+  <data name="Transport_Unknown" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="Firewall_Checking" xml:space="preserve"><value>Firewall wird geprüft …</value></data>
+  <data name="Firewall_Allowed" xml:space="preserve"><value>Firewall: Eingehende Verbindungen auf TCP {0} sind erlaubt.</value></data>
+  <data name="Firewall_Missing" xml:space="preserve"><value>Firewall: Keine Regel erlaubt eingehende Verbindungen auf TCP {0}.</value></data>
+  <data name="Firewall_Blocked" xml:space="preserve"><value>Firewall: Eine Regel blockiert diese App (TCP {0}). Die Freigabe ersetzt sie.</value></data>
+  <data name="Firewall_PublicNetwork" xml:space="preserve"><value>Firewall: Die Regel für TCP {0} deckt dieses öffentliche Netzwerk nicht ab. Bitte neu freigeben.</value></data>
+  <data name="Firewall_Unknown" xml:space="preserve"><value>Der Firewall-Status für TCP {0} ließ sich nicht lesen.</value></data>
+  <data name="Firewall_SetupFailed" xml:space="preserve"><value>Die Firewall-Regel wurde nicht angelegt.</value></data>
+  <data name="Network_Status" xml:space="preserve"><value>Dieser PC: {0} · Sonos-Player: {1}</value></data>
+  <data name="Network_NoPlayers" xml:space="preserve"><value>Keine Sonos-Geräte gefunden.</value></data>
+  <data name="TargetBox.Header" xml:space="preserve"><value>Raum oder Gruppe</value></data>
+  <data name="GroupVolumeLabel.Text" xml:space="preserve"><value>Gruppenlautstärke</value></data>
+  <data name="GroupVolumeSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gruppenlautstärke</value></data>
+  <data name="MuteButton.ToolTipService.ToolTip" xml:space="preserve"><value>Stummschalten</value></data>
+  <data name="MuteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Stummschalten</value></data>
+  <data name="RoomVolumes.Header" xml:space="preserve"><value>Einzelne Räume</value></data>
+  <data name="SectionSource.Text" xml:space="preserve"><value>Audioquelle</value></data>
+  <data name="SourceBox.Header" xml:space="preserve"><value>Aufnahme</value></data>
+  <data name="SourceSystem.Content" xml:space="preserve"><value>Gesamter Windows-Systemsound</value></data>
+  <data name="SourceDevice.Content" xml:space="preserve"><value>Wiedergabegerät</value></data>
+  <data name="SourceApp.Content" xml:space="preserve"><value>Laufende App</value></data>
+  <data name="DeviceBox.Header" xml:space="preserve"><value>Gerät</value></data>
+  <data name="AppBox.Header" xml:space="preserve"><value>App</value></data>
+  <data name="MutePcSwitch.Header" xml:space="preserve"><value>PC-Ton während der Übertragung stummschalten</value></data>
+  <data name="NavRooms.Text" xml:space="preserve"><value>Räume und Gruppen</value></data>
+  <data name="NavAudio.Text" xml:space="preserve"><value>Audio und Klang</value></data>
+  <data name="NavSettings.Text" xml:space="preserve"><value>Einstellungen und Diagnose</value></data>
+  <data name="NoRooms.Text" xml:space="preserve"><value>Sonos-Geräte werden gesucht …</value></data>
+  <data name="SectionGroups.Text" xml:space="preserve"><value>Wiedergabe</value></data>
+  <data name="SectionRooms.Text" xml:space="preserve"><value>Räume</value></data>
+  <data name="PlayButton.ToolTipService.ToolTip" xml:space="preserve"><value>Abspielen</value></data>
+  <data name="PlayButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abspielen</value></data>
+  <data name="PauseButton.ToolTipService.ToolTip" xml:space="preserve"><value>Pause</value></data>
+  <data name="PauseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pause</value></data>
+  <data name="StopButton.ToolTipService.ToolTip" xml:space="preserve"><value>Stopp</value></data>
+  <data name="StopButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Stopp</value></data>
+  <data name="TvIcon.ToolTipService.ToolTip" xml:space="preserve"><value>Spielt TV / HDMI</value></data>
+  <data name="JoinButton.Content" xml:space="preserve"><value>Zu Gruppe hinzufügen</value></data>
+  <data name="LeaveButton.Content" xml:space="preserve"><value>Aus Gruppe lösen</value></data>
+  <data name="SectionFormat.Text" xml:space="preserve"><value>Format und Latenz</value></data>
+  <data name="FormatWav.Content" xml:space="preserve"><value>Verlustfreies WAV (sehr geringe Latenz)</value></data>
+  <data name="FormatAac.Content" xml:space="preserve"><value>AAC (hohe Stabilität)</value></data>
+  <data name="BitrateBox.Header" xml:space="preserve"><value>AAC-Bitrate (kbps)</value></data>
+  <data name="Use24BitSwitch.Header" xml:space="preserve"><value>24 Bit statt 16 Bit</value></data>
+  <data name="BufferSlider.Header" xml:space="preserve"><value>Puffer</value></data>
+  <data name="SectionSound.Text" xml:space="preserve"><value>Klangregelung</value></data>
+  <data name="EqSwitch.Header" xml:space="preserve"><value>Equalizer</value></data>
+  <data name="BassSlider.Header" xml:space="preserve"><value>Bass (dB)</value></data>
+  <data name="MidSlider.Header" xml:space="preserve"><value>Mitten (dB)</value></data>
+  <data name="TrebleSlider.Header" xml:space="preserve"><value>Höhen (dB)</value></data>
+  <data name="BalanceSlider.Header" xml:space="preserve"><value>Balance (links – rechts)</value></data>
+  <data name="PreampSlider.Header" xml:space="preserve"><value>Pre-Amp Gain (dB)</value></data>
+  <data name="ResetButton.Content" xml:space="preserve"><value>Klang zurücksetzen</value></data>
+  <data name="LevelLeft.Text" xml:space="preserve"><value>L</value></data>
+  <data name="LevelRight.Text" xml:space="preserve"><value>R</value></data>
+  <data name="SectionGeneral.Text" xml:space="preserve"><value>Allgemein</value></data>
+  <data name="AutoStartSwitch.Header" xml:space="preserve"><value>Mit Windows starten</value></data>
+  <data name="StartInTraySwitch.Header" xml:space="preserve"><value>Minimiert im Tray starten</value></data>
+  <data name="ReconnectSwitch.Header" xml:space="preserve"><value>Automatisch neu verbinden (gilt ab dem nächsten Start)</value></data>
+  <data name="PreferredRoomBox.Header" xml:space="preserve"><value>Standard-Raum</value></data>
+  <data name="SectionNetwork.Text" xml:space="preserve"><value>Netzwerk und Firewall</value></data>
+  <data name="PortBox.Header" xml:space="preserve"><value>Streaming-Port (gilt ab dem nächsten Start)</value></data>
+  <data name="FirewallButton.Content" xml:space="preserve"><value>In Firewall freigeben</value></data>
+  <data name="RecheckButton.Content" xml:space="preserve"><value>Erneut prüfen</value></data>
+  <data name="SectionDiagnostics.Text" xml:space="preserve"><value>Diagnose</value></data>
+  <data name="LogList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Diagnosemeldungen</value></data>
+  <data name="Badge_Ready" xml:space="preserve"><value>Bereit</value></data>
+  <data name="Badge_Buffering" xml:space="preserve"><value>Puffert</value></data>
+  <data name="Badge_LiveWav" xml:space="preserve"><value>Live – WAV {0}-Bit</value></data>
+  <data name="Badge_LiveAac" xml:space="preserve"><value>Live – AAC {0} kbps</value></data>
+  <data name="OutputGainSlider.Header" xml:space="preserve"><value>Stream-Output-Gain</value></data>
+  <data name="SectionSonosSound.Text" xml:space="preserve"><value>Sonos-Klang</value></data>
+  <data name="LoudnessSwitch.Header" xml:space="preserve"><value>Loudness</value></data>
+  <data name="NightModeSwitch.Header" xml:space="preserve"><value>Nachtmodus</value></data>
+  <data name="DialogSwitch.Header" xml:space="preserve"><value>Sprachverbesserung</value></data>
+  <data name="DownmixExpander.Header" xml:space="preserve"><value>Surround-Downmix (5.1 / 7.1)</value></data>
+  <data name="DownmixHint.Text" xml:space="preserve"><value>Wirkt nur, wenn Windows 5.1 oder 7.1 ausgibt.</value></data>
+  <data name="CenterSlider.Header" xml:space="preserve"><value>Center-Anteil (dB)</value></data>
+  <data name="SurroundSlider.Header" xml:space="preserve"><value>Surround-Anteil (dB)</value></data>
+  <data name="OpenLogButton.Content" xml:space="preserve"><value>Log-Ordner öffnen</value></data>
+  <data name="CopyDiagnosticsButton.Content" xml:space="preserve"><value>Diagnose kopieren</value></data>
+  <data name="Diagnostics_Copied" xml:space="preserve"><value>Diagnose in die Zwischenablage kopiert.</value></data>
+  <data name="Path_BitExact" xml:space="preserve"><value>Bit-Perfect WAV · {0}-Bit · {1} kHz</value></data>
+  <data name="Path_Unprocessed" xml:space="preserve"><value>WAV ohne DSP · {0}-Bit · {1} kHz</value></data>
+  <data name="Path_Processed" xml:space="preserve"><value>WAV mit Bearbeitung · {0}-Bit · {1} kHz</value></data>
+  <data name="OutputGainHint.Text" xml:space="preserve"><value>Bei 0 dB und ausgeschaltetem EQ bleibt das Signal unverändert. Der Limiter greift erst über 0 dBFS. Der Wert wird für Wiedergabegerät und Systemsound/App getrennt gespeichert.</value></data>
+  <data name="VolumeBoostSlider.Header" xml:space="preserve"><value>Lautstärke-Ausgleich beim Start</value></data>
+  <data name="VolumeBoostHint.Text" xml:space="preserve"><value>Hebt die Sonos-Gruppenlautstärke beim Start um diesen Wert an und zieht ihn beim Stoppen wieder ab. Gilt ab dem nächsten Start.</value></data>
+  <data name="Info_SystemSound" xml:space="preserve"><value>Gesamter Windows-Systemsound</value></data>
+  <data name="Info_App" xml:space="preserve"><value>App: {0}</value></data>
+  <data name="Info_Device" xml:space="preserve"><value>Gerät: {0}</value></data>
+  <data name="LanguageBox.Header" xml:space="preserve"><value>Sprache</value></data>
+  <data name="LanguageAuto.Content" xml:space="preserve"><value>Wie Windows</value></data>
+  <data name="LanguageHint.Text" xml:space="preserve"><value>Wirkt nach dem Neustart der App.</value></data>
+  <data name="TutorialButton.Content" xml:space="preserve"><value>Einführung erneut anzeigen</value></data>
+  <data name="SectionAbout.Text" xml:space="preserve"><value>Über &amp; Datenschutz</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Sonos Windows Bridge {0}</value></data>
+  <data name="AboutPrivacy.Text" xml:space="preserve"><value>Läuft lokal: keine Cloud, kein Konto, keine Telemetrie. Ins Internet gehen nur die abschaltbare Update-Prüfung bei GitHub und von dir gestartete Update-Downloads. Einstellungen und Protokolle liegen nur unter %AppData%\SonosWindowsBridge\.</value></data>
+  <data name="AboutLicense.Text" xml:space="preserve"><value>Open Source unter der MIT-Lizenz.</value></data>
+  <data name="AboutTrademark.Text" xml:space="preserve"><value>Sonos ist eine eingetragene Marke der Sonos, Inc. Dieses Projekt ist eine unabhängige Open-Source-Software und steht in keiner Verbindung zu Sonos, Inc.</value></data>
+  <data name="Onboard_Skip" xml:space="preserve"><value>Überspringen</value></data>
+  <data name="Onboard_Next" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Onboard_Back" xml:space="preserve"><value>Zurück</value></data>
+  <data name="Onboard_Done" xml:space="preserve"><value>Fertig</value></data>
+  <data name="Onboard_Step" xml:space="preserve"><value>Schritt {0} von {1}</value></data>
+  <data name="OnboardNetworkTitle.Text" xml:space="preserve"><value>Netzwerk &amp; Firewall</value></data>
+  <data name="OnboardNetworkText.Text" xml:space="preserve"><value>Der Lautsprecher holt den Ton bei diesem PC ab. PC und Sonos müssen im selben Netzwerk sein, und die Firewall muss die Verbindung zulassen.</value></data>
+  <data name="OnboardFirewallButton.Content" xml:space="preserve"><value>Jetzt Firewall freigeben</value></data>
+  <data name="OnboardSourceTitle.Text" xml:space="preserve"><value>Audioquelle &amp; Lautstärke</value></data>
+  <data name="OnboardSourceSystem.Text" xml:space="preserve"><value>Gesamter Windows-Systemsound: alles, was der PC abspielt (+8 dB).</value></data>
+  <data name="OnboardSourceApp.Text" xml:space="preserve"><value>Laufende App: nur eine Anwendung, z. B. der Musikplayer (+8 dB).</value></data>
+  <data name="OnboardSourceDevice.Text" xml:space="preserve"><value>Wiedergabegerät: alles auf einem bestimmten Ausgang (+19 dB, gedacht für leise virtuelle Geräte).</value></data>
+  <data name="OnboardSourceLimiter.Text" xml:space="preserve"><value>Die Werte sind je Quelle änderbar. Was über Vollaussteuerung käme, begrenzt der Limiter; bei lauten Geräten den Wert senken.</value></data>
+  <data name="OnboardSurround.Text" xml:space="preserve"><value>Tipp für Surround-Systeme: in der Sonos-App unter „Surround-Audio“ die Musikwiedergabe auf „Voll“ stellen.</value></data>
+  <data name="OnboardTrayTitle.Text" xml:space="preserve"><value>Im Infobereich</value></data>
+  <data name="OnboardTrayText.Text" xml:space="preserve"><value>Unten rechts neben der Uhr (ggf. hinter dem Pfeil) liegt das Symbol der App. Ein Klick öffnet die Schnellsteuerung, ein Rechtsklick das Menü zum Beenden. Das Schließen des Fensters beendet die App nicht.</value></data>
+  <data name="StabilityBar.Title" xml:space="preserve"><value>Wiederholte Aussetzer erkannt</value></data>
+  <data name="StabilityBar.Message" xml:space="preserve"><value>Die Verbindung zum Lautsprecher ist instabil. Ein sparsameres Format hilft meist.</value></data>
+  <data name="UseWav16Button.Content" xml:space="preserve"><value>Auf WAV 16-Bit wechseln</value></data>
+  <data name="UseAacButton.Content" xml:space="preserve"><value>Auf AAC 320 kbps wechseln</value></data>
+  <data name="SectionUpdates.Text" xml:space="preserve"><value>Updates</value></data>
+  <data name="AutoUpdateSwitch.Header" xml:space="preserve"><value>Automatisch nach Updates auf GitHub suchen</value></data>
+  <data name="CheckUpdateButton.Content" xml:space="preserve"><value>Jetzt nach Updates suchen</value></data>
+  <data name="UpdateHint.Text" xml:space="preserve"><value>Die Prüfung liest nur Release-Angaben von api.github.com. Persönliche Daten werden nicht übermittelt.</value></data>
+  <data name="InstallUpdateButton.Content" xml:space="preserve"><value>Jetzt installieren</value></data>
+  <data name="ViewUpdateButton.Content" xml:space="preserve"><value>Auf GitHub ansehen</value></data>
+  <data name="LaterUpdateButton.Content" xml:space="preserve"><value>Später erinnern</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Suche nach Updates …</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Version {0} ist verfügbar</value></data>
+  <data name="Update_StatusCurrent" xml:space="preserve"><value>Installiert: {0} · GitHub: {1} (aktuell)</value></data>
+  <data name="Update_StatusAvailable" xml:space="preserve"><value>Installiert: {0} · GitHub: {1} verfügbar!</value></data>
+  <data name="Update_StatusNone" xml:space="preserve"><value>Installiert: {0} · GitHub: noch kein Release</value></data>
+  <data name="Update_StatusFailed" xml:space="preserve"><value>Installiert: {0} · GitHub: Prüfung fehlgeschlagen, bitte später erneut versuchen</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Update wird heruntergeladen …</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>Installer gestartet. Die App wird beendet und danach neu gestartet.</value></data>
+  <data name="Update_InstallFailed" xml:space="preserve"><value>Installation nicht möglich: {0}</value></data>
+  <data name="Update_Damaged" xml:space="preserve"><value>Der Download ist unvollständig oder beschädigt.</value></data>
+  <data name="Update_Rebuilt" xml:space="preserve"><value>Aktualisierter Build von Version {0} ist verfügbar</value></data>
+  <data name="Update_StatusRebuilt" xml:space="preserve"><value>Installiert: {0} · GitHub: {1} (aktualisierter Build verfügbar!)</value></data>
+  <data name="Update_StatusSkipped" xml:space="preserve"><value>Installiert: {0} · GitHub: {1} (übersprungen)</value></data>
+  <data name="SkipUpdateButton.Content" xml:space="preserve"><value>Dieses Update überspringen</value></data>
+  <data name="SkipUpdateHint.Text" xml:space="preserve"><value>Hinweis: Das Überspringen von Updates erfolgt auf eigene Gefahr – wichtige Fehlerbehebungen oder Stabilitätsverbesserungen fehlen dadurch möglicherweise.</value></data>
+  <data name="ResetSkippedButton.Content" xml:space="preserve"><value>Übersprungene Updates zurücksetzen</value></data>
+  <data name="ReleaseNotesButton.Content" xml:space="preserve"><value>Release-Notes anzeigen</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Release-Notes</value></data>
+  <data name="Notes_Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Notes_Empty" xml:space="preserve"><value>Zu diesem Release gibt es keine Notizen.</value></data>
+  <data name="Notes_Failed" xml:space="preserve"><value>Die Release-Notes konnten nicht von GitHub geladen werden.</value></data>
+</root>

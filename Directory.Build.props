@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Authors>Damon C. Wohlgemuth-Link</Authors>
+    <Company>Damon C. Wohlgemuth-Link</Company>
+    <Copyright>Copyright © 2026 Damon C. Wohlgemuth-Link</Copyright>
+    <RepositoryUrl>https://github.com/dwohlgemuth-link/SonosWindowsBridge</RepositoryUrl>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

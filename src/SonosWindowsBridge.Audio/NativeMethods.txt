@@ -1,0 +1,77 @@
+// COM
+CoCreateInstance
+CoTaskMemFree
+PropVariantClear
+PROPVARIANT
+
+// Geräte
+MMDeviceEnumerator
+IMMDeviceEnumerator
+IMMDevice
+IMMDeviceCollection
+IMMEndpoint
+IMMNotificationClient
+IPropertyStore
+PKEY_Device_FriendlyName
+DEVICE_STATE
+
+// WASAPI
+IAudioClient
+IAudioCaptureClient
+IAudioEndpointVolume
+IAudioMeterInformation
+IAudioSessionManager2
+IAudioSessionEnumerator
+IAudioSessionControl2
+WAVEFORMATEX
+WAVE_FORMAT_PCM
+WAVE_FORMAT_IEEE_FLOAT
+AUDCLNT_STREAMFLAGS_LOOPBACK
+AUDCLNT_STREAMFLAGS_EVENTCALLBACK
+AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM
+AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY
+_AUDCLNT_BUFFERFLAGS
+
+// Process Loopback
+ActivateAudioInterfaceAsync
+IActivateAudioInterfaceCompletionHandler
+IActivateAudioInterfaceAsyncOperation
+AUDIOCLIENT_ACTIVATION_PARAMS
+VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK
+CreateToolhelp32Snapshot
+Process32FirstW
+Process32NextW
+
+// Media Foundation
+MFStartup
+MFShutdown
+MFCreateMediaType
+MFCreateSample
+MFCreateMemoryBuffer
+MF_VERSION
+MFSTARTUP_LITE
+IMFTransform
+IMFMediaType
+IMFSample
+IMFMediaBuffer
+IWMResamplerProps
+MFT_OUTPUT_DATA_BUFFER
+MFT_OUTPUT_STREAM_INFO
+MFT_MESSAGE_TYPE
+CResamplerMediaObject
+// CLSID_AACMFTEncoder fehlt in den Win32-Metadaten (siehe Interop/ComGuids.cs)
+MFMediaType_Audio
+MFAudioFormat_PCM
+MFAudioFormat_Float
+MFAudioFormat_AAC
+MF_MT_MAJOR_TYPE
+MF_MT_SUBTYPE
+MF_MT_AUDIO_NUM_CHANNELS
+MF_MT_AUDIO_SAMPLES_PER_SECOND
+MF_MT_AUDIO_BITS_PER_SAMPLE
+MF_MT_AUDIO_BLOCK_ALIGNMENT
+MF_MT_AUDIO_AVG_BYTES_PER_SECOND
+MF_MT_ALL_SAMPLES_INDEPENDENT
+MF_MT_AAC_PAYLOAD_TYPE
+MF_MT_AAC_AUDIO_PROFILE_LEVEL_INDICATION
+MF_E_TRANSFORM_NEED_MORE_INPUT

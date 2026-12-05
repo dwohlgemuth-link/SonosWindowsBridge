@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SonosWindowsBridge.App.Views.TransportPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:SonosWindowsBridge.App.ViewModels"
+    xmlns:local="using:SonosWindowsBridge.App.Views">
+    <StackPanel Spacing="8" SizeChanged="OnSizeChanged">
+        <local:StreamInfoPanel Shell="{x:Bind Shell, Mode=OneWay}" />
+        <!-- Breit: Auswahl und Start in einer Zeile (siehe Code); im Flyout untereinander. -->
+        <Grid RowSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="ButtonColumn" Width="0" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ComboBox x:Uid="TargetBox" HorizontalAlignment="Stretch"
+                      ItemsSource="{x:Bind Shell.Bridge.Targets}"
+                      SelectedItem="{x:Bind Shell.Bridge.SelectedTarget, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TargetItem">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource HintStyle}" VerticalAlignment="Center"
+                                       Text="{x:Bind Detail, Mode=OneWay}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button x:Name="StartButton" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Stretch"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Content="{x:Bind Shell.Bridge.ToggleText, Mode=OneWay}"
+                    IsEnabled="{x:Bind Shell.Bridge.HasTarget, Mode=OneWay}"
+                    Command="{x:Bind Shell.Bridge.ToggleCommand}" />
+        </Grid>
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Grid Width="10" Height="10" VerticalAlignment="Center">
+                    <Ellipse Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                             Visibility="{x:Bind Shell.Bridge.IsLive, Mode=OneWay}" />
+                    <Ellipse Fill="{ThemeResource SystemFillColorCautionBrush}"
+                             Visibility="{x:Bind Shell.Bridge.IsBuffering, Mode=OneWay}" />
+                    <Ellipse Fill="{ThemeResource SystemFillColorNeutralBrush}"
+                             Visibility="{x:Bind Shell.Bridge.IsReady, Mode=OneWay}" />
+                </Grid>
+                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}"
+                           Text="{x:Bind Shell.Bridge.BadgeText, Mode=OneWay}" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource HintStyle}" Text="{x:Bind Shell.Bridge.DetailText, Mode=OneWay}"
+                       Visibility="{x:Bind Shell.Bridge.HasDetail, Mode=OneWay}" />
+        </StackPanel>
+        <InfoBar IsOpen="{x:Bind Shell.HasMessage, Mode=TwoWay}"
+                 Visibility="{x:Bind Shell.HasMessage, Mode=OneWay}"
+                 Severity="{x:Bind Shell.MessageSeverity, Mode=OneWay}"
+                 Message="{x:Bind Shell.Message, Mode=OneWay}" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="SonosWindowsBridge.App.Views.OnboardingDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnNext"
+    SecondaryButtonClick="OnBack">
+    <ScrollViewer>
+        <StackPanel MinWidth="420" Spacing="12">
+            <TextBlock x:Name="Counter" Style="{StaticResource HintStyle}" />
+            <StackPanel x:Name="NetworkStep" Spacing="12">
+                <TextBlock x:Uid="OnboardNetworkTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock x:Uid="OnboardNetworkText" TextWrapping="Wrap" />
+                <Button x:Uid="OnboardFirewallButton" Style="{StaticResource AccentButtonStyle}"
+                        IsEnabled="{x:Bind Shell.Settings.CanSetupFirewall, Mode=OneWay}"
+                        Command="{x:Bind Shell.Settings.SetupFirewallCommand}" />
+                <TextBlock Style="{StaticResource HintStyle}" Text="{x:Bind Shell.Settings.FirewallText, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel x:Name="SourceStep" Spacing="12" Visibility="Collapsed">
+                <TextBlock x:Uid="OnboardSourceTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock x:Uid="OnboardSourceSystem" TextWrapping="Wrap" />
+                <TextBlock x:Uid="OnboardSourceApp" TextWrapping="Wrap" />
+                <TextBlock x:Uid="OnboardSourceDevice" TextWrapping="Wrap" />
+                <TextBlock x:Uid="OnboardSourceLimiter" Style="{StaticResource HintStyle}" />
+                <TextBlock x:Uid="OnboardSurround" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel x:Name="TrayStep" Spacing="12" Visibility="Collapsed">
+                <TextBlock x:Uid="OnboardTrayTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock x:Uid="OnboardTrayText" TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>
