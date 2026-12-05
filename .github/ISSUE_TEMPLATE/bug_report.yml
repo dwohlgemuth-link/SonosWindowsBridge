@@ -1,0 +1,78 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: English or German is fine. Setup questions belong in Discussions.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: sonos-setup
+    attributes:
+      label: Sonos setup
+      description: Speaker models, grouping, stereo pair or home theater surrounds.
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Audio format
+      options:
+        - WAV 24-bit
+        - WAV 16-bit
+        - AAC
+        - Not relevant
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Capture source
+      options:
+        - All Windows sound
+        - Playback device
+        - Running app
+        - Not relevant
+    validations:
+      required: true
+  - type: input
+    id: network
+    attributes:
+      label: Network
+      description: LAN or Wi-Fi, VPN, guest network.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: >-
+        From %AppData%\SonosWindowsBridge\logs\ or "Settings and diagnostics > Copy diagnostics". Logs contain IP
+        addresses and room names; remove what you do not want to publish.
+      render: text
