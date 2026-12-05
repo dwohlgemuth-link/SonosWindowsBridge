@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonos Windows Bridge</title>
+<meta name="description" content="Stream Windows PC audio to Sonos speakers over your local network: lossless WAV or AAC, per-app capture, room control. Open source, no cloud.">
+<meta name="author" content="Damon C. Wohlgemuth-Link">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1c1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sonos Windows Bridge">
+<meta property="og:description" content="Lossless Windows 10/11 audio streaming and multiroom control for Sonos.">
+<meta property="og:url" content="https://dwohlgemuth-link.github.io/SonosWindowsBridge/">
+<meta property="og:image" content="https://dwohlgemuth-link.github.io/SonosWindowsBridge/images/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{--bg:#17191c;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--text:#f5f6f7;--muted:#b9bec4;--accent:#60cdff;--green:#4ccf8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html[lang=en] [lang=de],html[lang=de] [lang=en]{display:none}
+body{font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg) radial-gradient(900px 600px at 8% 0,rgba(29,120,90,.22),transparent 70%) no-repeat;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(800px 600px at 100% 100%,rgba(48,70,130,.22),transparent 70%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(23,25,28,.8);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);white-space:nowrap}
+.brand img{width:28px;height:28px}
+nav{display:flex;gap:20px;margin-left:auto}
+nav a{color:var(--muted);font-size:14px}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.lang button{font:600 13px/1 inherit;font-family:inherit;color:var(--muted);background:none;border:0;border-radius:5px;padding:7px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:#000}
+.hero{text-align:center;padding:72px 0 40px}
+.tile{display:inline-grid;place-items:center;width:150px;height:150px;border-radius:36px;border:1px solid var(--line);background:linear-gradient(145deg,#2c2f33,#1d1f22);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tile img{width:88px;height:88px}
+h1{font:600 clamp(36px,6vw,64px)/1.12 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:28px 0 12px;letter-spacing:-.01em}
+.sub{font-size:clamp(17px,2.2vw,22px);color:var(--muted);max-width:660px;margin-inline:auto}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 32px;list-style:none}
+.pills li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;font-size:14px}
+.pills li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:9px;vertical-align:middle}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:200px;padding:11px 24px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font-weight:600;transition:transform .15s,filter .15s}
+.btn:hover{text-decoration:none;transform:translateY(-2px);filter:brightness(1.12)}
+.btn small{font-weight:400;font-size:12px;opacity:.75}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#000}
+.meta{margin-top:16px;font-size:14px;color:var(--muted)}
+.note{max-width:700px;margin:28px auto 0;text-align:left;padding:16px 20px;border:1px solid var(--line);border-left:3px solid #f2c14e;border-radius:8px;background:var(--card);font-size:14px;color:var(--muted)}
+.note strong{color:var(--text)}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;text-align:center;line-height:1.25}
+.lead{text-align:center;color:var(--muted);margin:8px auto 32px;max-width:640px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:24px}
+.tabs button{font:inherit;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+.stage{display:flex;justify-content:center}
+.shot{padding:0;border:0;background:none;cursor:zoom-in;max-width:100%}
+.shot img{display:block;width:auto;height:auto;max-width:100%;max-height:720px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.shot[hidden]{display:none}
+dialog{margin:auto;width:min(920px,96vw);max-height:94vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#1d1f22;padding:12px;color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{display:block;max-width:100%;height:auto;margin-inline:auto;cursor:zoom-out}
+dialog button{position:sticky;top:0;float:right;z-index:1;font:inherit;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#2c2f33;color:var(--text);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:32px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:24px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+ol.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:32px}
+ol.steps li{counter-increment:s;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:22px;color:var(--muted);font-size:15px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;margin-bottom:12px;border-radius:50%;background:var(--accent);color:#000;font-weight:700}
+ol.steps strong{display:block;color:var(--text);font-size:16px}
+ol.steps code{font-size:.78em}
+.faq{max-width:780px;margin:32px auto 0}
+details{border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:8px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600}
+details p{padding:0 18px 16px;color:var(--muted)}
+code{font-family:"Cascadia Code",Consolas,monospace;font-size:.92em;background:rgba(255,255,255,.08);border-radius:4px;padding:1px 5px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.links .btn{min-width:0;font-weight:400}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
+footer p{max-width:720px;margin:8px auto 0}
+@media(max-width:860px){nav{display:none}.lang{margin-left:auto}}
+@media(max-width:480px){.btn{width:100%}.brand span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="data:image/png;base64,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" alt=""><span>Sonos Windows Bridge</span></a>
+    <nav>
+      <a href="#preview"><span lang="en">Preview</span><span lang="de">Vorschau</span></a>
+      <a href="#features"><span lang="en">Features</span><span lang="de">Funktionen</span></a>
+      <a href="#start"><span lang="en">Quick start</span><span lang="de">Schnellstart</span></a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Sprache">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="de" aria-pressed="false">DE</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="tile"><img src="data:image/png;base64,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" alt="App icon" width="88" height="88"></div>
+    <h1>Sonos Windows Bridge</h1>
+    <p class="sub" lang="en">Lossless Windows 10/11 audio streaming and multiroom control for Sonos, entirely on your local network.</p>
+    <p class="sub" lang="de">Verlustfreies Audio-Streaming von Windows 10/11 und Multiroom-Steuerung für Sonos, komplett im lokalen Netz.</p>
+    <ul class="pills">
+      <li>24-Bit WAV &amp; AAC</li>
+      <li>Per-App WASAPI</li>
+      <li>System-Tray Flyout</li>
+      <li><span lang="en">Multiroom &amp; Home Theater</span><span lang="de">Multiroom &amp; Heimkino</span></li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/releases/download/v1.0.0/SonosWindowsBridge-v1.0.0-Setup.exe">
+        <span lang="en">Download installer</span><span lang="de">Installer herunterladen</span>
+        <small>v1.0.0 · Setup.exe · 64 MB</small>
+      </a>
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/releases/download/v1.0.0/SonosWindowsBridge-v1.0.0-win-x64-portable.zip">
+        <span lang="en">Portable version</span><span lang="de">Portable Version</span>
+        <small>v1.0.0 · portable.zip · 95 MB</small>
+      </a>
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge">
+        GitHub
+        <small><span lang="en">Source code &amp; releases</span><span lang="de">Quellcode &amp; Releases</span></small>
+      </a>
+    </div>
+    <p class="meta" lang="en">Free and open source (MIT) · Windows 10 version 2004 or newer, 64-bit · .NET included</p>
+    <p class="meta" lang="de">Kostenlos und Open Source (MIT) · Windows 10 Version 2004 oder neuer, 64 Bit · .NET enthalten</p>
+    <div class="note">
+      <div lang="en"><strong>SmartScreen notice:</strong> v1.0.0 is not code-signed, so Windows may warn on first start. Choose “More info” &gt; “Run anyway” if you downloaded the file from this project's GitHub releases.<br><strong>Code signing policy:</strong> Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>. Signing is not active yet. <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge#code-signing-policy">Roles and details</a></div>
+      <div lang="de"><strong>SmartScreen-Hinweis:</strong> v1.0.0 ist nicht code-signiert, Windows kann daher beim ersten Start warnen. Wähle „Weitere Informationen“ &gt; „Trotzdem ausführen“, wenn du die Datei aus den GitHub-Releases dieses Projekts geladen hast.<br><strong>Code-Signing-Richtlinie:</strong> Kostenlose Code-Signierung durch <a href="https://about.signpath.io">SignPath.io</a>, Zertifikat von der <a href="https://signpath.org">SignPath Foundation</a>. Die Signierung ist noch nicht aktiv. <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge#code-signing-policy">Rollen und Details</a></div>
+    </div>
+  </div>
+
+  <section id="preview">
+    <h2><span lang="en">A look inside</span><span lang="de">Ein Blick in die App</span></h2>
+    <p class="lead" lang="en">Click to enlarge. Illustrations with sample data, drawn to match the app's dark theme; not screenshots.</p>
+    <p class="lead" lang="de">Zum Vergrößern anklicken. Illustrationen mit Beispieldaten im dunklen Design der App, keine Screenshots.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true"><span lang="en">Rooms &amp; groups</span><span lang="de">Räume &amp; Gruppen</span></button>
+      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><span lang="en">Audio &amp; sound</span><span lang="de">Audio &amp; Klang</span></button>
+      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span lang="en">Settings</span><span lang="de">Einstellungen</span></button>
+      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span lang="en">Tray flyout</span><span lang="de">Tray-Flyout</span></button>
+    </div>
+    <div class="stage">
+      <button type="button" class="shot" role="tabpanel" id="p0" aria-labelledby="t0"><img src="images/preview-rooms.png" width="884" height="752" loading="lazy" alt="Rooms and groups: room selection, group volume, playback and grouping" data-alt-de="Räume und Gruppen: Raumauswahl, Gruppenlautstärke, Wiedergabe und Gruppierung"></button>
+      <button type="button" class="shot" role="tabpanel" id="p1" aria-labelledby="t1" hidden><img src="images/preview-audio.png" width="884" height="1224" loading="lazy" alt="Audio and sound: capture source, level meter, gain, equalizer, format and buffer" data-alt-de="Audio und Klang: Aufnahmequelle, Pegelanzeige, Verstärkung, Equalizer, Format und Puffer"></button>
+      <button type="button" class="shot" role="tabpanel" id="p2" aria-labelledby="t2" hidden><img src="images/preview-settings.png" width="884" height="1424" loading="lazy" alt="Settings and diagnostics: general options, updates, firewall, diagnostics, privacy" data-alt-de="Einstellungen und Diagnose: Allgemeines, Updates, Firewall, Diagnose, Datenschutz"></button>
+      <button type="button" class="shot" role="tabpanel" id="p3" aria-labelledby="t3" hidden><img src="images/preview-tray.png" width="380" height="620" loading="lazy" alt="Tray flyout: room, start and stop, volume, source and level meter" data-alt-de="Tray-Flyout: Raum, Start und Stopp, Lautstärke, Quelle und Pegelanzeige"></button>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2><span lang="en">Built for good sound</span><span lang="de">Gemacht für guten Klang</span></h2>
+    <div class="grid">
+      <article class="card">
+        <h3>24-Bit WAV &amp; AAC 320 kbps</h3>
+        <p lang="en">Lossless WAV (24 or 16 bit, 44.1 or 48 kHz), bit-perfect when no processing is active. The default output gain is processing, so set it to 0 dB for an unaltered signal. AAC-LC saves bandwidth.</p>
+        <p lang="de">Verlustfreies WAV (24 oder 16 Bit, 44,1 oder 48 kHz), bit-perfekt, wenn keine Bearbeitung aktiv ist. Die voreingestellte Verstärkung zählt als Bearbeitung: für ein unverändertes Signal auf 0 dB stellen. AAC-LC spart Bandbreite.</p>
+      </article>
+      <article class="card">
+        <h3><span lang="en">Per-app WASAPI capture</span><span lang="de">WASAPI-Aufnahme pro App</span></h3>
+        <p lang="en">Stream the whole system sound, a single program, or everything on one playback device, including virtual ones. With equalizer, limiter and level meter.</p>
+        <p lang="de">Übertrage den gesamten Systemton, ein einzelnes Programm oder alles auf einem Wiedergabegerät, auch virtuellen. Mit Equalizer, Limiter und Pegelanzeige.</p>
+      </article>
+      <article class="card">
+        <h3><span lang="en">System tray flyout</span><span lang="de">System-Tray-Flyout</span></h3>
+        <p lang="en">Pick a room, start and stop, set the volume right from the taskbar. Closing the window keeps the app running.</p>
+        <p lang="de">Raum wählen, starten, stoppen und Lautstärke regeln, direkt aus der Taskleiste. Beim Schließen des Fensters läuft die App weiter.</p>
+      </article>
+      <article class="card">
+        <h3><span lang="en">Multiroom &amp; home theater</span><span lang="de">Multiroom &amp; Heimkino</span></h3>
+        <p lang="en">Join and split groups, set group or room volume, control loudness, and night mode and speech enhancement on soundbars.</p>
+        <p lang="de">Gruppen bilden und trennen, Gruppen- oder Raumlautstärke einstellen, Loudness schalten sowie Nachtmodus und Sprachverbesserung auf Soundbars.</p>
+      </article>
+      <article class="card">
+        <h3><span lang="en">GitHub auto-updater</span><span lang="de">Updates über GitHub</span></h3>
+        <p lang="en">Checks GitHub for new releases. Installed copies update with one click, after size and SHA-256 are verified. The check can be switched off.</p>
+        <p lang="de">Prüft GitHub auf neue Releases. Installierte Versionen aktualisieren sich per Klick, nach Prüfung von Größe und SHA-256. Die Prüfung ist abschaltbar.</p>
+      </article>
+      <article class="card">
+        <h3><span lang="en">100 % local, no cloud</span><span lang="de">100 % lokal, ohne Cloud</span></h3>
+        <p lang="en">No account, no telemetry, no advertising. Audio stays in your network; the only internet access is the update check and downloads you start.</p>
+        <p lang="de">Kein Konto, keine Telemetrie, keine Werbung. Der Ton bleibt in deinem Netz; ins Internet gehen nur die Update-Prüfung und von dir gestartete Downloads.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2><span lang="en">Quick start</span><span lang="de">Schnellstart</span></h2>
+    <ol class="steps">
+      <li><strong><span lang="en">Install</span><span lang="de">Installieren</span></strong><span lang="en">Run the setup, or unzip the portable folder and start <code>SonosWindowsBridge.App.exe</code>.</span><span lang="de">Setup ausführen oder den portablen Ordner entpacken und <code>SonosWindowsBridge.App.exe</code> starten.</span></li>
+      <li><strong><span lang="en">Allow the firewall</span><span lang="de">Firewall freigeben</span></strong><span lang="en">The speaker fetches the stream on <code>TCP 51400</code>. The installer or the app can add the rule.</span><span lang="de">Der Lautsprecher holt den Stream über <code>TCP 51400</code>. Installer oder App legen die Regel an.</span></li>
+      <li><strong><span lang="en">Choose room and source</span><span lang="de">Raum und Quelle wählen</span></strong><span lang="en">Pick a room or group, then the source under “Audio and sound”.</span><span lang="de">Raum oder Gruppe wählen, dann unter „Audio und Klang“ die Quelle.</span></li>
+      <li><strong><span lang="en">Start streaming</span><span lang="de">Übertragung starten</span></strong><span lang="en">Green is live, yellow is buffering, grey is ready.</span><span lang="de">Grün ist live, Gelb puffert, Grau ist bereit.</span></li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary><span lang="en">What does the firewall rule allow?</span><span lang="de">Was erlaubt die Firewall-Regel?</span></summary>
+        <p lang="en">Incoming connections to this program on <code>TCP 51400</code> (the port can be changed), from the local subnet only. It covers all network types, because Windows often classifies home networks as public.</p>
+        <p lang="de">Eingehende Verbindungen zu diesem Programm auf <code>TCP 51400</code> (Port änderbar), nur aus dem lokalen Subnetz. Sie gilt für alle Netzwerktypen, weil Windows Heimnetze oft als öffentlich einstuft.</p>
+      </details>
+      <details>
+        <summary><span lang="en">No speakers are found. What now?</span><span lang="de">Es werden keine Lautsprecher gefunden. Was tun?</span></summary>
+        <p lang="en">PC and speakers must be in the same subnet and the router must not block multicast. Avoid VPNs and guest Wi-Fi.</p>
+        <p lang="de">PC und Lautsprecher müssen im selben Subnetz sein, und der Router darf Multicast nicht blockieren. VPN und Gäste-WLAN vermeiden.</p>
+      </details>
+      <details>
+        <summary><span lang="en">Is it suitable for games or video?</span><span lang="de">Eignet es sich für Spiele oder Videos?</span></summary>
+        <p lang="en">Latency is fine for music, not for games or lip-synced video.</p>
+        <p lang="de">Die Latenz passt für Musik, nicht für Spiele oder lippensynchrones Video.</p>
+      </details>
+      <details>
+        <summary><span lang="en">Is there a time limit?</span><span lang="de">Gibt es eine Zeitgrenze?</span></summary>
+        <p lang="en">A WAV stream ends after about 3 hours (24-bit: about 2) and has to be started again.</p>
+        <p lang="de">Ein WAV-Stream endet nach etwa 3 Stunden (24 Bit: etwa 2) und muss neu gestartet werden.</p>
+      </details>
+      <details>
+        <summary><span lang="en">Which Sonos models work?</span><span lang="de">Welche Sonos-Modelle funktionieren?</span></summary>
+        <p lang="en">The app was developed and tried with a Sonos Beam (Gen 2) setup. Reports for other models are welcome.</p>
+        <p lang="de">Entwickelt und erprobt wurde die App mit einem Sonos-Beam-Setup (Gen 2). Rückmeldungen zu anderen Modellen sind willkommen.</p>
+      </details>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/wiki">Wiki</a>
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/wiki/Installation-and-Firewall"><span lang="en">Installation &amp; firewall</span><span lang="de">Installation &amp; Firewall</span></a>
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/wiki/Audio-Settings-and-Latency"><span lang="en">Audio &amp; latency</span><span lang="de">Audio &amp; Latenz</span></a>
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/wiki/Troubleshooting"><span lang="en">Troubleshooting</span><span lang="de">Fehlerbehebung</span></a>
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/discussions">Discussions</a>
+      <a class="btn" href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/blob/master/PRIVACY.md"><span lang="en">Privacy policy</span><span lang="de">Datenschutz</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Damon C. Wohlgemuth-Link · <a href="https://github.com/dwohlgemuth-link/SonosWindowsBridge/blob/master/LICENSE"><span lang="en">MIT License</span><span lang="de">MIT-Lizenz</span></a></div>
+    <p lang="en">This page uses no cookies, tracking or external resources; only your language choice is stored in your browser. It is hosted on GitHub Pages, so GitHub processes your IP address.</p>
+    <p lang="de">Diese Seite nutzt keine Cookies, kein Tracking und keine externen Ressourcen; nur deine Sprachwahl wird in deinem Browser gespeichert. Sie wird über GitHub Pages bereitgestellt, daher verarbeitet GitHub deine IP-Adresse.</p>
+    <p lang="en">Sonos is a registered trademark of Sonos, Inc. This independent open-source project is not affiliated with, endorsed by or sponsored by Sonos, Inc.</p>
+    <p lang="de">Sonos ist eine eingetragene Marke von Sonos, Inc. Dieses unabhängige Open-Source-Projekt steht in keiner Verbindung zu Sonos, Inc. und wird von Sonos weder unterstützt noch gesponsert.</p>
+  </div>
+</footer>
+
+<dialog id="box">
+  <button type="button" aria-label="Close">✕</button>
+  <img alt="">
+</dialog>
+
+<script>
+(() => {
+  const $$ = s => [...document.querySelectorAll(s)];
+  const images = $$('.shot img');
+  images.forEach(i => i.dataset.altEn = i.alt);
+
+  const setLanguage = lang => {
+    document.documentElement.lang = lang;
+    $$('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === lang));
+    images.forEach(i => i.alt = lang === 'de' ? i.dataset.altDe : i.dataset.altEn);
+    document.querySelector('#box button').setAttribute('aria-label', lang === 'de' ? 'Schließen' : 'Close');
+  };
+  let stored = null;
+  try { stored = localStorage.getItem('lang'); } catch { /* storage blocked */ }
+  const preferred = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+  setLanguage(stored === 'de' || stored === 'en' ? stored : preferred.toLowerCase().startsWith('de') ? 'de' : 'en');
+  $$('[data-set]').forEach(b => b.addEventListener('click', () => {
+    setLanguage(b.dataset.set);
+    try { localStorage.setItem('lang', b.dataset.set); } catch { /* storage blocked */ }
+  }));
+
+  const tabs = $$('[role=tab]');
+  const select = tab => tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', e => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+
+  const box = document.getElementById('box');
+  const large = box.querySelector('img');
+  $$('.shot').forEach(s => s.addEventListener('click', () => {
+    const img = s.querySelector('img');
+    large.src = img.src;
+    large.alt = img.alt;
+    box.showModal();
+  }));
+  box.addEventListener('click', () => box.close());
+})();
+</script>
+</body>
+</html>
