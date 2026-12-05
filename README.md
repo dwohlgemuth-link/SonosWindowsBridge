@@ -99,6 +99,13 @@ network. .NET and the Windows App SDK are included.
 The binaries are not code-signed, so Windows SmartScreen may warn on first start
 ("More info" > "Run anyway").
 
+**WinGet (planned):** not available yet. Once the package is listed in
+[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs), this installs it:
+
+```powershell
+winget install --id DamonCWohlgemuthLink.SonosWindowsBridge -e
+```
+
 ## Updates
 
 If the check is enabled (default, switch under *Settings and diagnostics*), the app sends only read-only

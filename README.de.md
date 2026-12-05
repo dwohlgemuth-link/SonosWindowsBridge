@@ -99,6 +99,13 @@ selben Netzwerk. .NET und das Windows App SDK sind enthalten.
 Die Dateien sind nicht signiert; Windows SmartScreen kann beim ersten Start warnen
 („Weitere Informationen“ > „Trotzdem ausführen“).
 
+**WinGet (geplant):** noch nicht verfügbar. Sobald das Paket in
+[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) gelistet ist, installiert es dieser Befehl:
+
+```powershell
+winget install --id DamonCWohlgemuthLink.SonosWindowsBridge -e
+```
+
 ## Updates
 
 Ist die Prüfung eingeschaltet (Standard, Schalter unter *Einstellungen und Diagnose*), stellt die App beim Start

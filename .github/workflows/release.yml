@@ -19,6 +19,8 @@ jobs:
     runs-on: windows-latest
     # Each SignPath Foundation signing request waits for a manual approval.
     timeout-minutes: 180
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     env:
       HAS_SIGNPATH: ${{ secrets.SIGNPATH_API_TOKEN != '' && secrets.SIGNPATH_ORGANIZATION_ID != '' }}
       PUBLISH_DIR: publish\SonosWindowsBridge-win-x64
@@ -35,6 +37,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Read version
+        id: version
         run: |
           [xml]$props = Get-Content Directory.Build.props
           $version = ($props.Project.PropertyGroup.Version | Where-Object { $_ }) | Select-Object -First 1
@@ -48,6 +51,7 @@ jobs:
           }
           "VERSION=$version" >> $env:GITHUB_ENV
           "TAG=$tag" >> $env:GITHUB_ENV
+          "tag=$tag" >> $env:GITHUB_OUTPUT
 
       - name: Publish app (win-x64, self-contained)
         run: |
@@ -189,3 +193,22 @@ jobs:
           # A push made with the workflow token does not rebuild GitHub Pages by itself.
           gh api -X POST "repos/$env:GITHUB_REPOSITORY/pages/builds"
           if ($LASTEXITCODE -ne 0) { throw 'Requesting the Pages build failed.' }
+
+  # Opens the update pull request in microsoft/winget-pkgs. Needs the WINGET_TOKEN secret (classic token),
+  # a fork of winget-pkgs under the repository owner and a first version already listed there.
+  # A job of this workflow, because a release created with the workflow token triggers no other workflow.
+  winget-releaser:
+    needs: release
+    runs-on: windows-latest
+    permissions: {}
+    env:
+      HAS_WINGET_TOKEN: ${{ secrets.WINGET_TOKEN != '' }}
+    steps:
+      - name: Submit to WinGet
+        if: env.HAS_WINGET_TOKEN == 'true'
+        uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54 # v2
+        with:
+          identifier: DamonCWohlgemuthLink.SonosWindowsBridge
+          release-tag: ${{ needs.release.outputs.tag }}
+          installers-regex: '-Setup\.exe$'
+          token: ${{ secrets.WINGET_TOKEN }}
