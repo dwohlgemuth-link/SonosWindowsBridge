@@ -103,7 +103,7 @@ The binaries are not code-signed, so Windows SmartScreen may warn on first start
 [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs), this installs it:
 
 ```powershell
-winget install --id DamonCWohlgemuthLink.SonosWindowsBridge -e
+winget install --id dwohlgemuth-link.SonosWindowsBridge -e
 ```
 
 ## Updates

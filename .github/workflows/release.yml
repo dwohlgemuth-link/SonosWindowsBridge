@@ -208,7 +208,7 @@ jobs:
         if: env.HAS_WINGET_TOKEN == 'true'
         uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54 # v2
         with:
-          identifier: DamonCWohlgemuthLink.SonosWindowsBridge
+          identifier: dwohlgemuth-link.SonosWindowsBridge
           release-tag: ${{ needs.release.outputs.tag }}
           installers-regex: '-Setup\.exe$'
           token: ${{ secrets.WINGET_TOKEN }}

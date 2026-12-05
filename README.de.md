@@ -103,7 +103,7 @@ Die Dateien sind nicht signiert; Windows SmartScreen kann beim ersten Start warn
 [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) gelistet ist, installiert es dieser Befehl:
 
 ```powershell
-winget install --id DamonCWohlgemuthLink.SonosWindowsBridge -e
+winget install --id dwohlgemuth-link.SonosWindowsBridge -e
 ```
 
 ## Updates
