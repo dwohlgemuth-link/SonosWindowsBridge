@@ -209,8 +209,8 @@ dotnet build -c Release
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org). Signing is not active yet: v1.0.0 is unsigned.
+Signing is not active: v1.0.0 is unsigned. An application for free code signing by
+[SignPath Foundation](https://signpath.org) is planned.
 
 | Role | Member |
 | --- | --- |
