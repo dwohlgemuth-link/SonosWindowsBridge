@@ -38,4 +38,4 @@ if (-not $iscc) {
 
 & $iscc "/DAppVersion=$version" (Join-Path $root 'installer\SonosWindowsBridge.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed.' }
-Write-Host "Installer: $(Join-Path $release "SonosWindowsBridge-v$version-Setup.exe")"
+Write-Host "Installer: $(Join-Path $release "SonosWindowsBridge-v$version-win-x64-Setup.exe")"
